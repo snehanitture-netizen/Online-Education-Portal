@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} | Fieldnotes Academy{% endblock %}
+{% block content %}
+<section class="course-detail-hero">
+  <div class="course-detail-copy">
+    <p class="breadcrumb"><a href="{{ url_for('index') }}#catalog">Course shelf</a><span>/</span>{{ course.category }}</p>
+    <p class="eyebrow"><span class="eyebrow-line"></span> {{ course.tag }} COURSE PATH</p>
+    <h1>{{ course.title }}</h1>
+    <p class="course-detail-description">{{ course.description }}</p>
+    <div class="detail-facts"><span>{{ course.level }}</span><span>{{ course.length }}</span><span>{{ materials.topics|length }} learning topics</span></div>
+  </div>
+  <div class="course-detail-art tone-{{ course.tone }}"><span class="course-glyph">{{ course.glyph }}</span><span class="detail-orbit detail-orbit-one"></span><span class="detail-orbit detail-orbit-two"></span><span class="detail-art-label">FIELDNOTES<br>LEARNING PATH</span></div>
+</section>
+<section class="materials-layout" id="course-materials">
+  <div class="syllabus-column">
+    <div class="materials-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE LEARNING PATH</p><h2>Topics &amp; practice</h2></div><span class="topic-count">{{ materials.topics|length }} TOPICS</span></div>
+    <ol class="topic-list">
+      {% for topic in materials.topics %}<li class="topic-item"><span class="topic-number">{{ "%02d"|format(loop.index) }}</span><div><h3>{{ topic.title }}</h3><p>{{ topic.detail }}</p></div><span class="topic-arrow" aria-hidden="true">↗</span></li>{% endfor %}
+    </ol>
+  </div>
+  <aside class="resource-panel">
+    <p class="eyebrow"><span class="eyebrow-line"></span> KEEP EXPLORING</p>
+    <h2>Useful resources</h2>
+    <p class="resource-intro">A few trusted references and practice spaces to go deeper.</p>
+    <ul class="resource-list">{% for resource in materials.resources %}<li><a href="{{ resource.url }}" target="_blank" rel="noopener noreferrer"><span>{{ resource.label }}</span><b aria-hidden="true">↗</b></a></li>{% endfor %}</ul>
+    {% if current_user %}<p class="resource-note"><span>✳</span> You’re signed in. Your course materials are ready.</p>{% else %}<a class="button button-dark resource-join" href="{{ url_for('register') }}">Create a free account <span aria-hidden="true">↗</span></a><p class="resource-note">You can review this course path before joining.</p>{% endif %}
+  </aside>
+</section>
+<section class="related-strip"><span>Looking for another path?</span><a href="{{ url_for('index') }}#catalog">Back to all courses <b aria-hidden="true">↗</b></a></section>
+{% endblock %}

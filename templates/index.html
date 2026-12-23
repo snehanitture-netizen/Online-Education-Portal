@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Fieldnotes Academy | Learn by making{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER STARTS HERE</p>
+    <h1>Good things<br>come from <em>curiosity.</em></h1>
+    <p class="hero-description">A thoughtful place to learn the languages and tools that turn ideas into things people can use.</p>
+    <a class="button button-dark" href="#catalog">Find your next course <span aria-hidden="true">↓</span></a>
+    <div class="hero-proof"><div class="avatar-stack"><span>J</span><span>M</span><span>A</span><span>+</span></div><p><strong>Learn at your pace.</strong><br>Build skills that travel with you.</p></div>
+  </div>
+  <div class="hero-art" aria-label="Colorful abstract illustration of a person learning at a desk" role="img">
+    <div class="art-paper"><span class="art-stamp">STUDY<br>NOTES<br>№ 024</span><div class="art-sun"></div><div class="art-window"><span></span><span></span><span></span><div class="code-line line-a"></div><div class="code-line line-b"></div><div class="code-line line-c"></div><div class="code-line line-d"></div></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-book"></div><div class="art-caption">A LITTLE PROGRESS, EVERY DAY.</div></div>
+    <span class="art-note">Make it<br>make sense <b>↗</b></span>
+  </div>
+</section>
+<section class="catalog-section" id="catalog">
+  <div class="section-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE COURSE SHELF</p><h2>Pick up a new skill.</h2></div><p class="section-aside">Practical lessons. Clear paths.<br>Plenty of room to experiment.</p></div>
+  <div class="catalog-toolbar">
+    <div class="filter-tabs" role="group" aria-label="Filter by course subject">
+      {% for category in categories %}<a class="filter-tab {% if category == active_category %}active{% endif %}" href="{{ url_for('index', category=category, q=query) }}">{{ category }}</a>{% endfor %}
+    </div>
+    <form class="search-form" action="{{ url_for('index') }}#catalog" method="get"><label class="visually-hidden" for="course-search">Search courses</label><span aria-hidden="true">⌕</span><input id="course-search" type="search" name="q" value="{{ query }}" placeholder="Find a course"><button type="submit" aria-label="Search">↗</button></form>
+  </div>
+  <div class="course-grid">
+    {% for course in courses %}
+    <article class="course-card">
+      <div class="course-visual tone-{{ course.tone }}"><span class="course-tag">{{ course.tag }}</span><span class="course-glyph">{{ course.glyph }}</span><span class="visual-orbit orbit-one"></span><span class="visual-orbit orbit-two"></span><span class="visual-index">0{{ loop.index }}</span></div>
+      <div class="course-info"><div class="course-meta"><span>{{ course.category }}</span><span>{{ course.level }}</span></div><h3>{{ course.title }}</h3><p>{{ course.description }}</p><div class="course-bottom"><span>{{ course.length }} <i>·</i> self-paced</span><a href="{{ url_for('course_detail', slug=course.slug) }}" aria-label="View materials for {{ course.title }}">View course <span aria-hidden="true">↗</span></a></div></div>
+    </article>
+    {% else %}<div class="empty-state"><span>⌕</span><h3>No courses found</h3><p>Try a different search or subject.</p><a href="{{ url_for('index') }}#catalog">Clear filters</a></div>{% endfor %}
+  </div>
+  <div class="catalog-bottom"><span>Showing {{ courses|length }} of 9 courses</span><span>New lessons added every month <b>✳</b></span></div>
+</section>
+<section class="path-strip"><span class="path-icon">✳</span><div><p class="eyebrow">A GOOD PLACE TO BEGIN</p><h2>Small steps count.</h2></div><p>Start with the basics, follow what interests you, and build something real along the way.</p><a class="button button-outline" href="{{ url_for('register') if not current_user else '#catalog' }}">{{ 'Browse courses' if current_user else 'Create your free account' }} <span aria-hidden="true">↗</span></a></section>
+{% endblock %}
